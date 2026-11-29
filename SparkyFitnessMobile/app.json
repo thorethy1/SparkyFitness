@@ -2,6 +2,7 @@
   "expo": {
     "name": "SparkyFitnessMobile",
     "slug": "sparkyfitnessmobile",
+    "owner": "thorethy1",
     "scheme": "sparkyfitnessmobile",
     "orientation": "portrait",
     "icon": "./assets/icons/appstore.png",
@@ -72,7 +73,7 @@
     },
     "extra": {
       "eas": {
-        "projectId": "498a86c5-344f-4d2c-9033-dfd720e4a383"
+        "projectId": "6ee029fb-6042-4e48-84be-69baa51dcf44"
       },
       "APP_VARIANT": "production"
     },
