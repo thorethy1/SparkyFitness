@@ -399,9 +399,6 @@ export default ({ config }: ConfigContext): Partial<ExpoConfig> => {
       // Whether the Android build has a Google Maps key. The key itself stays
       // out of the JS bundle; the map surface only needs to know it is there.
       androidGoogleMapsEnabled: GOOGLE_MAPS_ANDROID_API_KEY !== '',
-      eas: {
-        projectId: '498a86c5-344f-4d2c-9033-dfd720e4a383',
-      },
     },
   };
 };
