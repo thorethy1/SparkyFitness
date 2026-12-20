@@ -679,3 +679,7 @@ export const garminLinkedQueryKey = ['garminLinked'] as const;
 export const powerCurveRootQueryKey = ['powerCurve'] as const;
 export const powerCurveQueryKey = (today: string, days: number) =>
   [...powerCurveRootQueryKey, today, days] as const;
+export const nutritionCompletenessRoot = [
+  'nutritionTrends',
+  'completeness',
+] as const;
