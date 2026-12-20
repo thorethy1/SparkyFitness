@@ -417,9 +417,9 @@ export type AppPreferencesData = {
   startChatConversation: (serviceConfigId: string | null) => void;
   /** Order of the nutrients the Nutrition report can average; unknown ones follow in catalog order. */
   reportNutrientOrder: string[];
-  /** Nutrients (standard keys or custom names) the Nutrition report's "Your nutrients" card shows. */
+  /** Minimum logged share of the calorie goal for historical averages. Zero disables the estimate. */
   nutritionMinimumPercent: number;
-  setNutritionMinimumPercent: (value: number) => void;
+  /** Nutrients (standard keys or custom names) the Nutrition report's "Your nutrients" card shows. */
   shownReportNutrients: string[];
   /** Whether the watch's double-tap gesture logs the current set. */
   watchDoubleTapEnabled: boolean;
@@ -579,6 +579,7 @@ export interface AppPreferencesState extends AppPreferencesData {
   setReportHidden: (key: ReportKey, isHidden: boolean) => void;
   setReportDefaultRange: (value: TrendRange) => void;
   setReportSectionHidden: (key: ReportSectionKey, isHidden: boolean) => void;
+  setNutritionMinimumPercent: (value: number) => void;
   setReportNutrientOrder: (order: string[]) => void;
   setReportNutrientShown: (key: string, isShown: boolean) => void;
   resetReportCustomization: () => void;
@@ -772,8 +773,6 @@ export const useAppPreferencesStore = create<AppPreferencesState>()(
         set({ treadmillCorrectionEnabled: value }),
       setTreadmillCorrectionPercent: (value) =>
         set({ treadmillCorrectionPercent: clampTreadmillPercent(value) }),
-      setNutritionMinimumPercent: (value) =>
-        set({ nutritionMinimumPercent: value }),
       setLiveWorkoutEvents: (value) => set({ liveWorkoutEvents: value }),
       setRestTimerSoundEnabled: (value) =>
         set({ restTimerSoundEnabled: value }),
@@ -934,6 +933,8 @@ export const useAppPreferencesStore = create<AppPreferencesState>()(
           chatConversationId: newUuid(),
           chatConversationServiceId: serviceConfigId,
         }),
+      setNutritionMinimumPercent: (value) =>
+        set({ nutritionMinimumPercent: value }),
       setReportNutrientOrder: (order) => set({ reportNutrientOrder: order }),
       setReportNutrientShown: (key, isShown) =>
         set((state) => ({

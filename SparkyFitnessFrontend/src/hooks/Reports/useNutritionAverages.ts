@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useQueries } from '@tanstack/react-query';
 import {
   daysInRange,
+  isDayString,
   nutritionDayReason,
   NUTRITION_MINIMUM_PERCENTAGES,
   type DailyCalorieBalanceRow,
@@ -52,7 +53,9 @@ export function useNutritionAverages({
   };
   const dates = useMemo(
     () =>
-      active && startDate && endDate ? daysInRange(startDate, endDate) : [],
+      active && isDayString(startDate) && isDayString(endDate)
+        ? daysInRange(startDate, endDate)
+        : [],
     [startDate, endDate, active]
   );
   // Keep each request within the diary API's 367-day limit.

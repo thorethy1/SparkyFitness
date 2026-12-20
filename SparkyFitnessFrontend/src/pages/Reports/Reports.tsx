@@ -1,5 +1,4 @@
 import { useNutritionAverages } from '@/hooks/Reports/useNutritionAverages';
-import { NUTRITION_MINIMUM_PERCENTAGES } from '@workspace/shared';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BarChart3 } from 'lucide-react';
@@ -11,6 +10,7 @@ import { useActiveUser } from '@/contexts/ActiveUserContext';
 import { useWebFeatures } from '@/hooks/Settings/useWebFeatures';
 import { FeatureRoute } from '@/components/FeatureRoute';
 import {
+  NUTRITION_MINIMUM_PERCENTAGES,
   withoutHiddenCategories,
   type CustomReportPlacement,
 } from '@workspace/shared';
@@ -428,7 +428,9 @@ const Reports = () => {
                 >
                   {NUTRITION_MINIMUM_PERCENTAGES.map((value) => (
                     <option key={value} value={value}>
-                      {value ? `${value}%` : t('common.off', 'Off')}
+                      {value
+                        ? `${value}%`
+                        : t('reports.trackingFilterOff', 'Off')}
                     </option>
                   ))}
                 </select>
