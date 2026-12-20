@@ -1,0 +1,44 @@
+name: Appetize Android test build
+on:
+  push:
+    branches: [test/appetize-4137-4300]
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      CI: "1"
+      APP_VARIANT: dev
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Generate the Android project
+        working-directory: SparkyFitnessMobile
+        run: |
+          pnpm exec expo prebuild --platform android --no-install
+          sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx4608m -XX:MaxMetaspaceSize=768m/' android/gradle.properties
+          printf '\norg.gradle.workers.max=2\n' >> android/gradle.properties
+      - name: Build a standalone APK signed with the debug key
+        working-directory: SparkyFitnessMobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: appetize-android-apk
+          path: SparkyFitnessMobile/android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 7
