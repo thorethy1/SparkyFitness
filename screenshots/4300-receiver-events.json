@@ -1,0 +1,47 @@
+[
+  {
+    "event": "workout.started",
+    "elapsedSeconds": 0.0,
+    "deliveryMilliseconds": 829
+  },
+  {
+    "event": "workout.set.started",
+    "elapsedSeconds": 5.12,
+    "deliveryMilliseconds": 627
+  },
+  {
+    "event": "workout.set.completed",
+    "elapsedSeconds": 5.436,
+    "deliveryMilliseconds": 620
+  },
+  {
+    "event": "workout.rest.started",
+    "elapsedSeconds": 5.436,
+    "deliveryMilliseconds": 628
+  },
+  {
+    "event": "workout.rest.completed",
+    "elapsedSeconds": 34.453,
+    "deliveryMilliseconds": 712
+  },
+  {
+    "event": "workout.set.started",
+    "elapsedSeconds": 48.153,
+    "deliveryMilliseconds": 643
+  },
+  {
+    "event": "workout.set.completed",
+    "elapsedSeconds": 48.47,
+    "deliveryMilliseconds": 625
+  },
+  {
+    "event": "workout.rest.started",
+    "elapsedSeconds": 48.47,
+    "deliveryMilliseconds": 657
+  },
+  {
+    "event": "workout.completed",
+    "elapsedSeconds": 63.799,
+    "deliveryMilliseconds": 1081
+  }
+]
